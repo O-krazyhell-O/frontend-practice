@@ -1,0 +1,102 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+}
+
+.title {
+  margin-bottom: 10px;
+}
+
+.search-row {
+  display: flex;
+  -moz-column-gap: 10px;
+       column-gap: 10px;
+  margin-bottom: 10px;
+}
+
+.filters {
+  display: flex;
+  -moz-column-gap: 10px;
+       column-gap: 10px;
+  margin-bottom: 10px;
+}
+.filters__button {
+  transition-duration: 0.2s;
+}
+.filters__button.is-active {
+  background-color: #0554ff;
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 300px 300px;
+  gap: 10px;
+}
+@media (width < 620px) {
+  .cards {
+    grid-template-columns: 300px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  row-gap: 10px;
+  width: 300px;
+  color: #ffffff;
+  background-color: #1b1b1b;
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+.card__title {
+  font-size: 25px;
+}
+.card__subtitle {
+  color: #e5e5e5;
+}
+.card__price {
+  font-weight: 600;
+  font-size: 20px;
+}
+.card__button {
+  align-self: stretch;
+  padding-block: 15px;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 5px;
+  color: inherit;
+  cursor: pointer;
+  transition-duration: 0.2s;
+}
+.card__button:hover {
+  background-color: #1e53c6;
+}
+.card__button.is-active {
+  background-color: #18d015;
+}
+
+.center-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+  height: 200px;
+}/*# sourceMappingURL=styles.css.map */
