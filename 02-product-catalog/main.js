@@ -48,13 +48,13 @@ cardsElement.addEventListener("click", (event) => {
     );
     cardByButtonId.isInCart = false;
     button.classList.remove("is-active");
-    renderCards(cardsFiltered);
+    updateCards();
     return;
   }
   cart.push(cardByButtonId);
   cardByButtonId.isInCart = true;
   button.classList.add("is-active");
-  renderCards(cardsFiltered);
+  updateCards();
 });
 const searchInputElement = document.querySelector("[data-js-input");
 const filtersElement = document.querySelector("[data-js-filters]");
@@ -63,8 +63,18 @@ let lastFilterButton = filtersElement.firstElementChild;
 let currentFilter = "all";
 filtersElement.firstElementChild.classList.add("is-active");
 
-let cardsFiltered = [...cards];
-let cardsSearched = [];
+function updateCards() {
+  renderCards(
+    cards.filter((card) => {
+      return (
+        (currentFilter === "all" || card.filter === currentFilter) &&
+        card.title
+          .toLowerCase()
+          .includes(searchInputElement.value.toLowerCase())
+      );
+    }),
+  );
+}
 
 filtersElement.addEventListener("click", (event) => {
   const button = event.target.closest("[data-js-filters-button]");
@@ -74,22 +84,11 @@ filtersElement.addEventListener("click", (event) => {
   lastFilterButton = button;
   currentFilter = button.dataset.jsFiltersButton;
 
-  if (currentFilter === "all") {
-    cardsFiltered = [...cards];
-    return renderCards(cardsFiltered);
-  }
-
-  cardsFiltered = cards.filter((filteredCard) => {
-    return filteredCard.filter === currentFilter;
-  });
-  renderCards(cardsFiltered);
+  updateCards();
 });
 
-searchInputElement.addEventListener("input", (event) => {
-  cardsSearched = cardsFiltered.filter((card) => {
-    return card.title.toLowerCase().includes(event.target.value.toLowerCase());
-  });
-  renderCards(cardsSearched);
+searchInputElement.addEventListener("input", () => {
+  updateCards();
 });
 
 const cartCountElement = document.querySelector("[data-js-cart-count]");
