@@ -1,5 +1,6 @@
 const cards = [
   {
+    id: 1,
     title: "Беспроводные наушники",
     subtitle: "Аудио",
     price: 4990,
@@ -8,6 +9,7 @@ const cards = [
     isInCart: false,
   },
   {
+    id: 2,
     title: "Мышь",
     subtitle: "Аксессуары",
     price: 2490,
@@ -16,6 +18,7 @@ const cards = [
     isInCart: false,
   },
   {
+    id: 3,
     title: "Клавиатура",
     subtitle: "Аксессуары",
     price: 5990,
@@ -24,6 +27,7 @@ const cards = [
     isInCart: false,
   },
   {
+    id: 4,
     title: "Колонка",
     subtitle: "Аудио",
     price: 3490,
@@ -40,7 +44,10 @@ const cardsElement = document.querySelector("[data-js-cards]");
 cardsElement.addEventListener("click", (event) => {
   const button = event.target.closest("[data-js-button]");
   if (!button) return;
-  cardByButtonId = cards[button.dataset.jsButton];
+  const cardByButtonId = cards.find(
+    (card) => card.id === Number(button.dataset.jsButton),
+  );
+  if (!cardByButtonId) return;
   if (cart.includes(cardByButtonId)) {
     cart.splice(
       cart.findIndex((card) => card === cardByButtonId),
@@ -103,7 +110,7 @@ function renderCards(cards) {
     cardsElement.textContent = "Товары не найдены";
     return;
   }
-  cards.forEach((card, index) => {
+  cards.forEach((card) => {
     cardsElement.insertAdjacentHTML(
       "beforeend",
       `
@@ -123,7 +130,7 @@ function renderCards(cards) {
         <button
           class="card__button ${card.isInCart ? "is-active" : ""}"
           type="button"
-          data-js-button="${index}"
+          data-js-button="${card.id}"
         >
           ${card.isInCart ? "В корзине" : "В корзину"}
         </button>
