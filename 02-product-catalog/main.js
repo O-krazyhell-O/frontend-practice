@@ -6,7 +6,6 @@ const cards = [
     price: 4990,
     imageSrc: "./наушники.jpg",
     filter: "audio",
-    isInCart: false,
   },
   {
     id: 2,
@@ -15,7 +14,6 @@ const cards = [
     price: 2490,
     imageSrc: "./мышь.jpg",
     filter: "accessories",
-    isInCart: false,
   },
   {
     id: 3,
@@ -24,7 +22,6 @@ const cards = [
     price: 5990,
     imageSrc: "./клавиатура.jpg",
     filter: "accessories",
-    isInCart: false,
   },
   {
     id: 4,
@@ -33,9 +30,19 @@ const cards = [
     price: 3490,
     imageSrc: "./колонка.jpg",
     filter: "audio",
-    isInCart: false,
   },
 ];
+
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function loadCart() {
+  const savedCart = JSON.parse(localStorage.getItem("cart"));
+
+  if (!savedCart) return;
+  cart = savedCart;
+}
 
 let cart = [];
 
@@ -48,22 +55,19 @@ cardsElement.addEventListener("click", (event) => {
     (card) => card.id === Number(button.dataset.jsButton),
   );
   if (!cardByButtonId) return;
-  if (cart.includes(cardByButtonId)) {
-    cart.splice(
-      cart.findIndex((card) => card === cardByButtonId),
-      1,
-    );
-    cardByButtonId.isInCart = false;
+  if (cart.includes(cardByButtonId.id)) {
+    cart.splice(cart.indexOf(cardByButtonId.id), 1);
     button.classList.remove("is-active");
     updateCards();
+    saveCart();
     return;
   }
-  cart.push(cardByButtonId);
-  cardByButtonId.isInCart = true;
+  cart.push(cardByButtonId.id);
   button.classList.add("is-active");
   updateCards();
+  saveCart();
 });
-const searchInputElement = document.querySelector("[data-js-input");
+const searchInputElement = document.querySelector("[data-js-input]");
 const filtersElement = document.querySelector("[data-js-filters]");
 
 let lastFilterButton = filtersElement.firstElementChild;
@@ -128,11 +132,11 @@ function renderCards(cards) {
         <p class="card__subtitle">${card.subtitle}</p>
         <span class="card__price">${card.price} ₽</span>
         <button
-          class="card__button ${card.isInCart ? "is-active" : ""}"
+          class="card__button ${cart.includes(card.id) ? "is-active" : ""}"
           type="button"
           data-js-button="${card.id}"
         >
-          ${card.isInCart ? "В корзине" : "В корзину"}
+          ${cart.includes(card.id) ? "В корзине" : "В корзину"}
         </button>
       </article>
     `,
@@ -141,4 +145,5 @@ function renderCards(cards) {
   renderCart();
 }
 
+loadCart();
 renderCards(cards);
