@@ -57,13 +57,11 @@ cardsElement.addEventListener("click", (event) => {
   if (!cardByButtonId) return;
   if (cart.includes(cardByButtonId.id)) {
     cart.splice(cart.indexOf(cardByButtonId.id), 1);
-    button.classList.remove("is-active");
     updateCards();
     saveCart();
     return;
   }
   cart.push(cardByButtonId.id);
-  button.classList.add("is-active");
   updateCards();
   saveCart();
 });
