@@ -43,6 +43,7 @@ button {
   position: relative;
   margin-bottom: 10px;
   padding-bottom: 10px;
+  max-width: 410px;
 }
 .task-complete::before, .task-complete::after {
   content: "";
@@ -53,11 +54,11 @@ button {
   border-radius: 10px;
 }
 .task-complete::before {
-  width: 300px;
+  width: 100%;
   background-color: #212121;
 }
 .task-complete::after {
-  width: 100px;
+  width: 30%;
   background-color: #22a06b;
 }
 
@@ -109,11 +110,15 @@ button {
 }
 .tasks__item {
   display: grid;
-  grid-template-columns: 30px 1fr 30px 30px;
+  grid-template-columns: 30px minmax(0, 1fr) 30px 30px;
   max-width: 410px;
   padding-block: 10px;
   border-block: 1px solid #a5a5a5;
 }
 .tasks__item-checkbox:checked ~ .tasks__item-text {
   text-decoration: line-through;
+}
+.tasks__item-text {
+  overflow-wrap: anywhere;
+  padding-inline: 10px;
 }/*# sourceMappingURL=styles.css.map */

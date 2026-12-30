@@ -43,6 +43,7 @@ button {
   position: relative;
   margin-bottom: 10px;
   padding-bottom: 10px;
+  max-width: 410px;
 
   &::before,
   &::after {
@@ -55,12 +56,12 @@ button {
   }
 
   &::before {
-    width: 300px;
+    width: 100%;
     background-color: #212121;
   }
 
   &::after {
-    width: 100px;
+    width: 30%;
     background-color: #22a06b;
   }
 }
@@ -118,13 +119,18 @@ button {
 
   &__item {
     display: grid;
-    grid-template-columns: 30px 1fr 30px 30px;
+    grid-template-columns: 30px minmax(0, 1fr) 30px 30px;
     max-width: 410px;
     padding-block: 10px;
     border-block: 1px solid #a5a5a5;
 
     &-checkbox:checked ~ &-text {
       text-decoration: line-through;
+    }
+
+    &-text {
+      overflow-wrap: anywhere;
+      padding-inline: 10px;
     }
   }
 }
