@@ -2,6 +2,7 @@ const formElement = document.querySelector("[data-js-form]");
 const inputElement = document.querySelector("[data-js-input]");
 const tasksElement = document.querySelector("[data-js-tasks]");
 const tasksListElement = tasksElement.firstElementChild;
+const filtersElement = document.querySelector("[data-js-filters]");
 
 let tasks = [];
 let previousTaskId = 0;
@@ -65,6 +66,17 @@ tasksListElement.addEventListener("click", (event) => {
   if (!cancelButtonElement) return;
   editingTaskId = null;
   renderTasks(tasks);
+});
+
+filtersElement.addEventListener("click", (event) => {
+  const filterButtonElement = event.target.closest("[data-js-filter-button]");
+  if (!filterButtonElement) return;
+  Array.from(
+    filtersElement.querySelectorAll("[data-js-filter-button]"),
+  ).forEach((filterButtonElement) => {
+    filterButtonElement.classList.remove("is-active");
+  });
+  filterButtonElement.classList.add("is-active");
 });
 
 function renderTasks(tasks) {

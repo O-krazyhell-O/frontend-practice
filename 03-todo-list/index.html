@@ -2,60 +2,46 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-    <link
-      rel="stylesheet"
-      href="styles.css"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
     <title>To-do list</title>
   </head>
   <body>
     <h1 class="title">Мои задачи</h1>
     <div class="task-complete">Выполнено 1 из 3 задач</div>
-    <form
-      class="form"
-      data-js-form
-    >
+    <form class="form" data-js-form>
       <input
         class="form__input"
         type="text"
         placeholder="Введите задачу..."
         data-js-input
       />
-      <button
-        class="form__button"
-        type="submit"
-      >
-        Добавить
-      </button>
+      <button class="form__button" type="submit">Добавить</button>
     </form>
-    <div class="filters">
+    <div class="filters" data-js-filters>
       <button
         class="filters__button is-active"
         type="button"
+        data-js-filter-button="all"
       >
         Все
       </button>
       <button
         class="filters__button"
         type="button"
+        data-js-filter-button="active"
       >
         Активные
       </button>
       <button
         class="filters__button"
         type="button"
+        data-js-filter-button="completed"
       >
         Выполненные
       </button>
     </div>
-    <div
-      class="tasks"
-      data-js-tasks
-    >
+    <div class="tasks" data-js-tasks>
       <ul class="tasks__list"></ul>
     </div>
     <script src="main.js"></script>
