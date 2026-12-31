@@ -12,6 +12,7 @@ formElement.addEventListener("submit", (event) => {
   tasks.push({
     id: previousTaskId++,
     name: inputElement.value,
+    completed: false,
   });
   inputElement.value = "";
   renderTasks(tasks);
@@ -28,13 +29,15 @@ function renderTasks(tasks) {
       "beforeend",
       `
         <li class="tasks__item">
-          <input
-            class="tasks__item-checkbox"
-            type="checkbox"
-            name="task${task.id}"
-            id="task${task.id}"
-          />
-          <p class="tasks__item-text" data-js-task-text></p>
+          <label class="tasks__item-label">
+            <input
+              class="tasks__item-checkbox"
+              type="checkbox"
+              name="task${task.id}"
+              id="task${task.id}"
+            />
+            <p class="tasks__item-text" data-js-task-text></p>
+          </label>
           <button
             class="tasks__item-button"
             aria-label="Редактировать задачу"
@@ -50,8 +53,8 @@ function renderTasks(tasks) {
         </li>
       `,
     );
-    let taskElement = tasksListElement.lastElementChild;
-    let taskTextElement = taskElement.querySelector("[data-js-task-text]");
+    const taskElement = tasksListElement.lastElementChild;
+    const taskTextElement = taskElement.querySelector("[data-js-task-text]");
     taskTextElement.textContent = task.name;
   });
 }

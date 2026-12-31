@@ -119,18 +119,27 @@ button {
 
   &__item {
     display: grid;
-    grid-template-columns: 30px minmax(0, 1fr) 30px 30px;
+    grid-template-columns: 1fr 30px 30px;
     max-width: 410px;
     padding-block: 10px;
     border-block: 1px solid #a5a5a5;
+
+    &-checkbox {
+      cursor: pointer;
+    }
 
     &-checkbox:checked ~ &-text {
       text-decoration: line-through;
     }
 
+    &-label {
+      display: flex;
+      cursor: pointer;
+    }
+
     &-text {
-      overflow-wrap: anywhere;
       padding-inline: 10px;
+      user-select: none;
     }
   }
 }

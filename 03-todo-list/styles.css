@@ -110,15 +110,24 @@ button {
 }
 .tasks__item {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) 30px 30px;
+  grid-template-columns: 1fr 30px 30px;
   max-width: 410px;
   padding-block: 10px;
   border-block: 1px solid #a5a5a5;
 }
+.tasks__item-checkbox {
+  cursor: pointer;
+}
 .tasks__item-checkbox:checked ~ .tasks__item-text {
   text-decoration: line-through;
 }
+.tasks__item-label {
+  display: flex;
+  cursor: pointer;
+}
 .tasks__item-text {
-  overflow-wrap: anywhere;
   padding-inline: 10px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }/*# sourceMappingURL=styles.css.map */
