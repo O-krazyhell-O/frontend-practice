@@ -18,6 +18,16 @@ formElement.addEventListener("submit", (event) => {
   renderTasks(tasks);
 });
 
+tasksListElement.addEventListener("change", (event) => {
+  const checkboxElement = event.target;
+  if (checkboxElement.type !== "checkbox") return;
+  const task = tasks.find(
+    (task) => task.id === Number(checkboxElement.dataset.jsTaskId),
+  );
+  if (!task) return;
+  task.completed = checkboxElement.checked;
+});
+
 function renderTasks(tasks) {
   if (tasks.length === 0) {
     tasksListElement.textContent = "Пусто — можно выдохнуть";
@@ -29,12 +39,14 @@ function renderTasks(tasks) {
       "beforeend",
       `
         <li class="tasks__item">
-          <label class="tasks__item-label">
+          <label class="tasks__item-label" data-js-task-label>
             <input
               class="tasks__item-checkbox"
               type="checkbox"
               name="task${task.id}"
               id="task${task.id}"
+              data-js-task-id="${task.id}"
+              ${task.completed ? "checked" : ""}
             />
             <p class="tasks__item-text" data-js-task-text></p>
           </label>
