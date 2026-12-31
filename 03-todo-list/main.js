@@ -50,12 +50,19 @@ tasksListElement.addEventListener("click", (event) => {
   if (!saveButtonElement) return;
   const taskElement = saveButtonElement.closest("[data-js-task-item]");
   const inputElement = taskElement.querySelector("[data-js-task-text]");
-  if (inputElement.value === "") return;
+  if (inputElement.value.trim() === "") return;
   const task = tasks.find(
     (task) => task.id === Number(saveButtonElement.dataset.jsSaveButton),
   );
   if (!task) return;
   task.name = inputElement.value;
+  editingTaskId = null;
+  renderTasks(tasks);
+});
+
+tasksListElement.addEventListener("click", (event) => {
+  const cancelButtonElement = event.target.closest("[data-js-cancel-button]");
+  if (!cancelButtonElement) return;
   editingTaskId = null;
   renderTasks(tasks);
 });
