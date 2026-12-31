@@ -138,7 +138,7 @@ button {
       justify-self: center;
     }
 
-    &-checkbox:checked ~ &-text {
+    &-checkbox:checked ~ &-label &-text {
       text-decoration: line-through;
     }
 

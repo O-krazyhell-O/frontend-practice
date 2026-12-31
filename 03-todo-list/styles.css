@@ -129,7 +129,7 @@ button {
   align-self: center;
   justify-self: center;
 }
-.tasks__item-checkbox:checked ~ .tasks__item-text {
+.tasks__item-checkbox:checked ~ .tasks__item-label .tasks__item-text {
   text-decoration: line-through;
 }
 .tasks__item-label {
