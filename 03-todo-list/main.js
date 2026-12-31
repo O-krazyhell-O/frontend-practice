@@ -28,6 +28,15 @@ tasksListElement.addEventListener("change", (event) => {
   task.completed = checkboxElement.checked;
 });
 
+tasksListElement.addEventListener("click", (event) => {
+  const deleteButtonElement = event.target.closest("[data-js-delete-button]");
+  if (!deleteButtonElement) return;
+  tasks = tasks.filter(
+    (task) => task.id !== Number(deleteButtonElement.dataset.jsDeleteButton),
+  );
+  renderTasks(tasks);
+});
+
 function renderTasks(tasks) {
   if (tasks.length === 0) {
     tasksListElement.textContent = "Пусто — можно выдохнуть";
@@ -59,6 +68,7 @@ function renderTasks(tasks) {
           <button
             class="tasks__item-button"
             aria-label="Удалить задачу"
+            data-js-delete-button="${task.id}"
           >
             🗑️
           </button>
