@@ -45,6 +45,18 @@ tasksListElement.addEventListener("click", (event) => {
   renderTasks(tasks);
 });
 
+tasksListElement.addEventListener("click", (event) => {
+  const saveButtonElement = event.target.closest("[data-js-save-button]");
+  if (!saveButtonElement) return;
+  const taskElement = saveButtonElement.closest("[data-js-task-item]");
+  const inputElement = taskElement.querySelector("[data-js-task-text]");
+  editingTaskId = null;
+  const task = tasks.find(task => task.id === Number(saveButtonElement.dataset.jsSaveButton))
+  if (!task) return;
+  task.name = inputElement.value
+  renderTasks(tasks)
+})
+
 function renderTasks(tasks) {
   if (tasks.length === 0) {
     tasksListElement.textContent = "Пусто — можно выдохнуть";
@@ -56,7 +68,7 @@ function renderTasks(tasks) {
     tasksListElement.insertAdjacentHTML(
       "beforeend",
       `
-        <li class="tasks__item">
+        <li class="tasks__item" data-js-task-item>
           <input
             class="tasks__item-checkbox"
             type="checkbox"

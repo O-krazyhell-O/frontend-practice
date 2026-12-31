@@ -146,7 +146,8 @@ button {
   align-items: center;
   border: 1px solid transparent;
   border-radius: 2px;
-  margin-inline: 10px;
+  margin-inline: 5px;
+  padding-inline: 5px;
   overflow-wrap: anywhere;
   -webkit-user-select: none;
      -moz-user-select: none;
