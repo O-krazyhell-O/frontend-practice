@@ -20,6 +20,10 @@ ul {
   margin: 0;
 }
 
+input {
+  padding: 0;
+}
+
 ul {
   list-style: none;
 }
@@ -119,13 +123,19 @@ button {
 
   &__item {
     display: grid;
-    grid-template-columns: 1fr 30px 30px;
+    grid-template-columns: 30px 1fr 30px 30px;
     max-width: 410px;
     padding-block: 10px;
-    border-block: 1px solid #a5a5a5;
+
+    &:first-child {
+      border-block: 1px solid #a5a5a5;
+    }
+    border-bottom: 1px solid #a5a5a5;
 
     &-checkbox {
       cursor: pointer;
+      align-self: center;
+      justify-self: center;
     }
 
     &-checkbox:checked ~ &-text {
@@ -133,8 +143,8 @@ button {
     }
 
     &-label {
-      display: flex;
       cursor: pointer;
+      min-height: 32px;
     }
 
     &-button {
@@ -142,18 +152,21 @@ button {
     }
 
     &-text {
+      display: flex;
+      align-items: center;
       border: 1px solid transparent;
       border-radius: 2px;
-      padding: 5px 5px;
       margin-inline: 10px;
       overflow-wrap: anywhere;
       user-select: none;
       font-size: 16px;
       font-family: "Times New Roman", Times, serif;
+      height: 100%;
     }
 
-    &-text[value] {
+    input.tasks__item-text {
       border: 1px solid #b8b8b8;
+      height: 32px;
     }
   }
 }

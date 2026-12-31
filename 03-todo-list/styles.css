@@ -20,6 +20,10 @@ ul {
   margin: 0;
 }
 
+input {
+  padding: 0;
+}
+
 ul {
   list-style: none;
 }
@@ -110,20 +114,27 @@ button {
 }
 .tasks__item {
   display: grid;
-  grid-template-columns: 1fr 30px 30px;
+  grid-template-columns: 30px 1fr 30px 30px;
   max-width: 410px;
   padding-block: 10px;
+}
+.tasks__item:first-child {
   border-block: 1px solid #a5a5a5;
+}
+.tasks__item {
+  border-bottom: 1px solid #a5a5a5;
 }
 .tasks__item-checkbox {
   cursor: pointer;
+  align-self: center;
+  justify-self: center;
 }
 .tasks__item-checkbox:checked ~ .tasks__item-text {
   text-decoration: line-through;
 }
 .tasks__item-label {
-  display: flex;
   cursor: pointer;
+  min-height: 32px;
 }
 .tasks__item-button {
   -webkit-user-select: none;
@@ -131,9 +142,10 @@ button {
           user-select: none;
 }
 .tasks__item-text {
+  display: flex;
+  align-items: center;
   border: 1px solid transparent;
   border-radius: 2px;
-  padding: 5px 5px;
   margin-inline: 10px;
   overflow-wrap: anywhere;
   -webkit-user-select: none;
@@ -141,7 +153,9 @@ button {
           user-select: none;
   font-size: 16px;
   font-family: "Times New Roman", Times, serif;
+  height: 100%;
 }
-.tasks__item-text[value] {
+.tasks__item input.tasks__item-text {
   border: 1px solid #b8b8b8;
+  height: 32px;
 }/*# sourceMappingURL=styles.css.map */

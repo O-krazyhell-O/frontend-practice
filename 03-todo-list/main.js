@@ -41,17 +41,11 @@ tasksListElement.addEventListener("click", (event) => {
 tasksListElement.addEventListener("click", (event) => {
   const editButtonElement = event.target.closest("[data-js-edit-button]");
   if (!editButtonElement) return;
-  if (editingTaskId === Number(editButtonElement.dataset.jsEditButton)) {
-    editingTaskId = null;
-    renderTasks(tasks);
-    return;
-  }
   editingTaskId = Number(editButtonElement.dataset.jsEditButton);
   renderTasks(tasks);
 });
 
 function renderTasks(tasks) {
-  debugger;
   if (tasks.length === 0) {
     tasksListElement.textContent = "Пусто — можно выдохнуть";
     return;
@@ -63,34 +57,34 @@ function renderTasks(tasks) {
       "beforeend",
       `
         <li class="tasks__item">
-          <label class="tasks__item-label" data-js-task-label>
-            <input
-              class="tasks__item-checkbox"
-              type="checkbox"
-              name="task${task.id}"
-              id="task${task.id}"
-              data-js-task-id="${task.id}"
-              ${task.completed ? "checked" : ""}
-            />
-            ${
-              isEditing
-                ? `<input class='tasks__item-text' value='${task.name}' data-js-task-text />`
-                : "<span class='tasks__item-text' data-js-task-text></span>"
-            }
-          </label>
+          <input
+            class="tasks__item-checkbox"
+            type="checkbox"
+            name="task${task.id}"
+            id="task${task.id}"
+            data-js-task-id="${task.id}"
+            ${task.completed ? "checked" : ""}
+          />
+          ${
+            isEditing
+              ? "<input class='tasks__item-text' name='task-edit' data-js-task-text />"
+              : `<label class="tasks__item-label" for="task${task.id}" data-js-task-label>
+                  <span class='tasks__item-text' data-js-task-text></span>
+                </label>`
+          }
           ${
             isEditing
               ? `
               <button
                 class="tasks__item-button"
-                aria-label="Редактировать задачу"
+                aria-label="Сохранить отредактированную задачу"
                 data-js-save-button="${task.id}"
               >
                 ✅
               </button>
               <button
                 class="tasks__item-button"
-                aria-label="Редактировать задачу"
+                aria-label="Отменить редактирование задачи"
                 data-js-cancel-button="${task.id}"
               >
                 ❌
@@ -118,6 +112,10 @@ function renderTasks(tasks) {
     );
     const taskElement = tasksListElement.lastElementChild;
     const taskTextElement = taskElement.querySelector("[data-js-task-text]");
+    if (taskTextElement.tagName === "INPUT") {
+      taskTextElement.value = task.name;
+      return;
+    }
     taskTextElement.textContent = task.name;
   });
 }
