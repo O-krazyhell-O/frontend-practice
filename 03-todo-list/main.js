@@ -5,6 +5,7 @@ const tasksListElement = tasksElement.firstElementChild;
 
 let tasks = [];
 let previousTaskId = 0;
+let editingTaskId = null;
 
 formElement.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -37,13 +38,27 @@ tasksListElement.addEventListener("click", (event) => {
   renderTasks(tasks);
 });
 
+tasksListElement.addEventListener("click", (event) => {
+  const editButtonElement = event.target.closest("[data-js-edit-button]");
+  if (!editButtonElement) return;
+  if (editingTaskId === Number(editButtonElement.dataset.jsEditButton)) {
+    editingTaskId = null;
+    renderTasks(tasks);
+    return;
+  }
+  editingTaskId = Number(editButtonElement.dataset.jsEditButton);
+  renderTasks(tasks);
+});
+
 function renderTasks(tasks) {
+  debugger;
   if (tasks.length === 0) {
     tasksListElement.textContent = "Пусто — можно выдохнуть";
     return;
   }
   tasksListElement.textContent = "";
   tasks.forEach((task) => {
+    const isEditing = task.id === editingTaskId;
     tasksListElement.insertAdjacentHTML(
       "beforeend",
       `
@@ -57,21 +72,47 @@ function renderTasks(tasks) {
               data-js-task-id="${task.id}"
               ${task.completed ? "checked" : ""}
             />
-            <span class="tasks__item-text" data-js-task-text></span>
+            ${
+              isEditing
+                ? `<input class='tasks__item-text' value='${task.name}' data-js-task-text />`
+                : "<span class='tasks__item-text' data-js-task-text></span>"
+            }
           </label>
-          <button
-            class="tasks__item-button"
-            aria-label="Редактировать задачу"
-          >
-            ✏️
-          </button>
-          <button
-            class="tasks__item-button"
-            aria-label="Удалить задачу"
-            data-js-delete-button="${task.id}"
-          >
-            🗑️
-          </button>
+          ${
+            isEditing
+              ? `
+              <button
+                class="tasks__item-button"
+                aria-label="Редактировать задачу"
+                data-js-save-button="${task.id}"
+              >
+                ✅
+              </button>
+              <button
+                class="tasks__item-button"
+                aria-label="Редактировать задачу"
+                data-js-cancel-button="${task.id}"
+              >
+                ❌
+              </button>
+            `
+              : `
+              <button
+                class="tasks__item-button"
+                aria-label="Редактировать задачу"
+                data-js-edit-button="${task.id}"
+              >
+                ✏️
+              </button>
+              <button
+                class="tasks__item-button"
+                aria-label="Удалить задачу"
+                data-js-delete-button="${task.id}"
+              >
+                🗑️
+              </button>
+            `
+          }
         </li>
       `,
     );
