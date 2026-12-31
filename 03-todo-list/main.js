@@ -34,7 +34,7 @@ function renderTasks(tasks) {
             name="task${task.id}"
             id="task${task.id}"
           />
-          <p class="tasks__item-text">${task.name}</p>
+          <p class="tasks__item-text" data-js-task-text></p>
           <button
             class="tasks__item-button"
             aria-label="Редактировать задачу"
@@ -50,6 +50,9 @@ function renderTasks(tasks) {
         </li>
       `,
     );
+    let taskElement = tasksListElement.lastElementChild;
+    let taskTextElement = taskElement.querySelector("[data-js-task-text]");
+    taskTextElement.textContent = task.name;
   });
 }
 
