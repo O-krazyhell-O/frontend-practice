@@ -139,6 +139,7 @@ button {
 
     &-text {
       padding-inline: 10px;
+      overflow-wrap: anywhere;
       user-select: none;
     }
   }

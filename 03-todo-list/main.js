@@ -48,7 +48,7 @@ function renderTasks(tasks) {
               data-js-task-id="${task.id}"
               ${task.completed ? "checked" : ""}
             />
-            <p class="tasks__item-text" data-js-task-text></p>
+            <span class="tasks__item-text" data-js-task-text></span>
           </label>
           <button
             class="tasks__item-button"

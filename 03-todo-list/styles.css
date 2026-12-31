@@ -127,6 +127,7 @@ button {
 }
 .tasks__item-text {
   padding-inline: 10px;
+  overflow-wrap: anywhere;
   -webkit-user-select: none;
      -moz-user-select: none;
           user-select: none;
