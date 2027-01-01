@@ -90,6 +90,9 @@ filtersElement.addEventListener("click", (event) => {
 
 deleteCompletedTasksButtonElement.addEventListener("click", () => {
   tasks = tasks.filter((task) => !task.completed);
+  if (!tasks.some((task) => task.id === editingTaskId)) {
+    editingTaskId = null;
+  }
   updateTasks();
 });
 
