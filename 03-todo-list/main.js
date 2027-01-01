@@ -13,6 +13,22 @@ let previousTaskId = 0;
 let editingTaskId = null;
 let currentFilter = "all";
 
+function saveTasks() {
+  const tasksJSON = JSON.stringify(tasks);
+  localStorage.setItem("tasks", tasksJSON);
+}
+
+function loadTasks() {
+  try {
+    const savedTasks = JSON.parse(localStorage.getItem("tasks"));
+    tasks = savedTasks;
+    previousTaskId =
+      tasks.reduce((maxId, task) => Math.max(maxId, task.id), -1) + 1;
+  } catch {
+    tasks = [];
+  }
+}
+
 formElement.addEventListener("submit", (event) => {
   event.preventDefault();
   if (inputElement.value.trim() === "") return;
@@ -127,6 +143,7 @@ function updateTasks() {
   deleteCompletedTasksButtonElement.disabled = !tasks.some(
     (task) => task.completed,
   );
+  saveTasks();
 }
 
 function renderTasks(tasks) {
@@ -204,4 +221,5 @@ function renderTasks(tasks) {
   });
 }
 
+loadTasks();
 updateTasks();
