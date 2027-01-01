@@ -3,6 +3,7 @@ const inputElement = document.querySelector("[data-js-input]");
 const tasksElement = document.querySelector("[data-js-tasks]");
 const tasksListElement = tasksElement.firstElementChild;
 const filtersElement = document.querySelector("[data-js-filters]");
+const progressElement = document.querySelector("[data-js-progress]");
 
 let tasks = [];
 let previousTaskId = 0;
@@ -83,6 +84,19 @@ filtersElement.addEventListener("click", (event) => {
   updateTasks();
 });
 
+function updateProgress() {
+  const tasksCompletedCount = tasks.filter((task) => task.completed).length;
+  const allTasksCount = tasks.length;
+  const percantageOfCompletedTasks =
+    tasks.length === 0 ? 0 : (tasksCompletedCount / allTasksCount) * 100;
+  progressElement.textContent = `Выполнено ${tasksCompletedCount} из ${allTasksCount} задач`;
+
+  progressElement.style.setProperty(
+    "--progress",
+    `${percantageOfCompletedTasks}%`,
+  );
+}
+
 function updateTasks() {
   renderTasks(
     tasks.filter((task) => {
@@ -98,6 +112,7 @@ function updateTasks() {
     }),
   );
   editingTaskId = null;
+  updateProgress();
 }
 
 function renderTasks(tasks) {
@@ -175,4 +190,4 @@ function renderTasks(tasks) {
   });
 }
 
-renderTasks(tasks);
+updateTasks();

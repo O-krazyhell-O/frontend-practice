@@ -44,6 +44,7 @@ button {
 }
 
 .task-complete {
+  --progress: 0%;
   position: relative;
   margin-bottom: 10px;
   padding-bottom: 10px;
@@ -65,8 +66,9 @@ button {
   }
 
   &::after {
-    width: 30%;
+    width: var(--progress);
     background-color: #22a06b;
+    transition-duration: 0.2s;
   }
 }
 
