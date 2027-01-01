@@ -7,6 +7,7 @@ const filtersElement = document.querySelector("[data-js-filters]");
 let tasks = [];
 let previousTaskId = 0;
 let editingTaskId = null;
+let currentFilter = "all";
 
 formElement.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -17,7 +18,7 @@ formElement.addEventListener("submit", (event) => {
     completed: false,
   });
   inputElement.value = "";
-  renderTasks(tasks);
+  updateTasks();
 });
 
 tasksListElement.addEventListener("change", (event) => {
@@ -28,6 +29,7 @@ tasksListElement.addEventListener("change", (event) => {
   );
   if (!task) return;
   task.completed = checkboxElement.checked;
+  updateTasks();
 });
 
 tasksListElement.addEventListener("click", (event) => {
@@ -36,14 +38,14 @@ tasksListElement.addEventListener("click", (event) => {
   tasks = tasks.filter(
     (task) => task.id !== Number(deleteButtonElement.dataset.jsDeleteButton),
   );
-  renderTasks(tasks);
+  updateTasks();
 });
 
 tasksListElement.addEventListener("click", (event) => {
   const editButtonElement = event.target.closest("[data-js-edit-button]");
   if (!editButtonElement) return;
   editingTaskId = Number(editButtonElement.dataset.jsEditButton);
-  renderTasks(tasks);
+  updateTasks();
 });
 
 tasksListElement.addEventListener("click", (event) => {
@@ -58,14 +60,14 @@ tasksListElement.addEventListener("click", (event) => {
   if (!task) return;
   task.name = inputElement.value;
   editingTaskId = null;
-  renderTasks(tasks);
+  updateTasks();
 });
 
 tasksListElement.addEventListener("click", (event) => {
   const cancelButtonElement = event.target.closest("[data-js-cancel-button]");
   if (!cancelButtonElement) return;
   editingTaskId = null;
-  renderTasks(tasks);
+  updateTasks();
 });
 
 filtersElement.addEventListener("click", (event) => {
@@ -77,7 +79,25 @@ filtersElement.addEventListener("click", (event) => {
     filterButtonElement.classList.remove("is-active");
   });
   filterButtonElement.classList.add("is-active");
+  currentFilter = filterButtonElement.dataset.jsFilterButton;
+  updateTasks();
 });
+
+function updateTasks() {
+  renderTasks(
+    tasks.filter((task) => {
+      if (currentFilter === "all") {
+        return true;
+      }
+      if (currentFilter === "active") {
+        return task.completed === false;
+      }
+      if (currentFilter === "completed") {
+        return task.completed === true;
+      }
+    }),
+  );
+}
 
 function renderTasks(tasks) {
   if (tasks.length === 0) {
