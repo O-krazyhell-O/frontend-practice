@@ -81,19 +81,20 @@ filtersElement.addEventListener("click", (event) => {
     });
   filterButtonElement.classList.add("is-active");
   currentFilter = filterButtonElement.dataset.jsFilterButton;
+  editingTaskId = null;
   updateTasks();
 });
 
 function updateProgress() {
   const tasksCompletedCount = tasks.filter((task) => task.completed).length;
   const allTasksCount = tasks.length;
-  const percantageOfCompletedTasks =
+  const percentageOfCompletedTasks =
     tasks.length === 0 ? 0 : (tasksCompletedCount / allTasksCount) * 100;
   progressElement.textContent = `Выполнено ${tasksCompletedCount} из ${allTasksCount} задач`;
 
   progressElement.style.setProperty(
     "--progress",
-    `${percantageOfCompletedTasks}%`,
+    `${percentageOfCompletedTasks}%`,
   );
 }
 
@@ -111,7 +112,6 @@ function updateTasks() {
       }
     }),
   );
-  editingTaskId = null;
   updateProgress();
 }
 
