@@ -33,7 +33,13 @@ a {
   cursor: pointer;
 }
 
+button[disabled] {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
 button {
+  padding: 0;
   background-color: transparent;
   border: none;
   color: currentColor;
@@ -101,6 +107,7 @@ button {
   margin-bottom: 10px;
 }
 .filters__button {
+  padding-inline: 5px;
   color: #464646;
   transition-duration: 0.2s;
   border-radius: 10px;
@@ -110,6 +117,9 @@ button {
   color: #88c5ff;
 }
 
+.tasks {
+  margin-bottom: 5px;
+}
 .tasks__list {
   display: flex;
   flex-direction: column;
@@ -161,4 +171,11 @@ button {
 .tasks__item input.tasks__item-text {
   border: 1px solid #b8b8b8;
   height: 32px;
+}
+
+.button-completed {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 410px;
+  width: 100%;
 }/*# sourceMappingURL=styles.css.map */

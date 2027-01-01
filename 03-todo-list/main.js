@@ -4,6 +4,9 @@ const tasksElement = document.querySelector("[data-js-tasks]");
 const tasksListElement = tasksElement.firstElementChild;
 const filtersElement = document.querySelector("[data-js-filters]");
 const progressElement = document.querySelector("[data-js-progress]");
+const deleteCompletedTasksButtonElement = document.querySelector(
+  "[data-js-delete-completed-tasks]",
+);
 
 let tasks = [];
 let previousTaskId = 0;
@@ -85,6 +88,11 @@ filtersElement.addEventListener("click", (event) => {
   updateTasks();
 });
 
+deleteCompletedTasksButtonElement.addEventListener("click", () => {
+  tasks = tasks.filter((task) => !task.completed);
+  updateTasks();
+});
+
 function updateProgress() {
   const tasksCompletedCount = tasks.filter((task) => task.completed).length;
   const allTasksCount = tasks.length;
@@ -113,6 +121,9 @@ function updateTasks() {
     }),
   );
   updateProgress();
+  deleteCompletedTasksButtonElement.disabled = !tasks.some(
+    (task) => task.completed,
+  );
 }
 
 function renderTasks(tasks) {
