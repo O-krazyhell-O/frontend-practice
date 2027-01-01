@@ -73,11 +73,11 @@ tasksListElement.addEventListener("click", (event) => {
 filtersElement.addEventListener("click", (event) => {
   const filterButtonElement = event.target.closest("[data-js-filter-button]");
   if (!filterButtonElement) return;
-  Array.from(
-    filtersElement.querySelectorAll("[data-js-filter-button]"),
-  ).forEach((filterButtonElement) => {
-    filterButtonElement.classList.remove("is-active");
-  });
+  filtersElement
+    .querySelectorAll("[data-js-filter-button]")
+    .forEach((filterButtonElement) => {
+      filterButtonElement.classList.remove("is-active");
+    });
   filterButtonElement.classList.add("is-active");
   currentFilter = filterButtonElement.dataset.jsFilterButton;
   updateTasks();
@@ -97,6 +97,7 @@ function updateTasks() {
       }
     }),
   );
+  editingTaskId = null;
 }
 
 function renderTasks(tasks) {
