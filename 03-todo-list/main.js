@@ -21,7 +21,7 @@ function saveTasks() {
 function loadTasks() {
   try {
     const savedTasks = JSON.parse(localStorage.getItem("tasks"));
-    tasks = savedTasks;
+    tasks = Array.isArray(savedTasks) ? saveTasks : [];
     previousTaskId =
       tasks.reduce((maxId, task) => Math.max(maxId, task.id), -1) + 1;
   } catch {
